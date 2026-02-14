@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AI Coding Evaluator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-900 to-purple-900 flex items-center justify-center p-6">
+
+<div class="bg-white/10 backdrop-blur-2xl rounded-2xl shadow-2xl p-8 max-w-3xl w-full text-white">
+  <h1 class="text-3xl font-bold text-center mb-6">🚀 AI Coding Assignment Evaluator</h1>
+
+  <form method="POST" enctype="multipart/form-data" class="space-y-4">
+    <input name="github_url" placeholder="GitHub file URL"
+      class="w-full p-3 rounded-lg text-black"/>
+
+    <div class="text-center opacity-70">OR</div>
+
+    <input type="file" name="code_file" class="w-full p-2 bg-white rounded-lg text-black"/>
+
+    <button class="w-full bg-indigo-600 hover:bg-indigo-700 transition py-3 rounded-lg font-semibold">
+      Evaluate Code
+    </button>
+  </form>
+
+  {% if error %}
+  <p class="mt-4 text-red-300 text-center">{{ error }}</p>
+  {% endif %}
+
+  {% if result %}
+  <div class="mt-8 grid grid-cols-2 gap-4">
+    <div class="bg-white/20 p-4 rounded-xl text-center">
+      <h3 class="font-semibold">Overall</h3>
+      <p class="text-3xl font-bold">{{ result.overall }}/100</p>
+    </div>
+    <div class="bg-white/20 p-4 rounded-xl text-center">
+      <h3>Correctness</h3>
+      <p class="text-xl">{{ result.correctness }}/100</p>
+    </div>
+    <div class="bg-white/20 p-4 rounded-xl text-center">
+      <h3>Efficiency</h3>
+      <p>{{ result.efficiency }}/100</p>
+      <p class="text-sm opacity-70">{{ result.complexity }}</p>
+    </div>
+    <div class="bg-white/20 p-4 rounded-xl text-center">
+      <h3>Readability</h3>
+      <p>{{ result.readability }}/100</p>
+    </div>
+  </div>
+
+  <div class="mt-6 bg-white/20 p-4 rounded-xl">
+    <h3 class="font-semibold mb-2">🧠 Feedback</h3>
+    <ul class="list-disc ml-5 space-y-1 text-sm">
+      {% for f in result.test_feedback %}
+      <li>{{ f }}</li>
+      {% endfor %}
+      <li>{{ result.eff_feedback }}</li>
+      {% for r in result.read_feedback %}
+      <li>{{ r }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</div>
+
+</body>
+</html>
